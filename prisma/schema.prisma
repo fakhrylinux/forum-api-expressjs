@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String    @id @default(uuid(4)) @db.Uuid
+  username String    @unique @db.VarChar(50)
+  password String    @db.Text
+  fullname String    @db.Text
+  threads  Thread[]
+  comments Comment[]
+  replies  Reply[]
+
+  @@map("users")
+}
+
+model Authentication {
+  token String @unique @db.Text
+
+  @@map("authentications")
+}
+
+model Thread {
+  id         String    @id @default(uuid(4)) @db.Uuid
+  title      String    @db.VarChar(50)
+  body       String    @db.Text
+  owner      String    @db.Uuid
+  created_at DateTime  @updatedAt @default(now())
+  updated_at DateTime  @updatedAt @default(now())
+  user       User      @relation(fields: [owner], references: [id], onDelete: Cascade)
+  comments   Comment[]
+
+  @@map("threads")
+}
+
+model Comment {
+  id              String   @id @default(uuid(4)) @db.Uuid
+  content         String   @db.Text
+  thread          String   @db.Uuid
+  owner           String   @db.Uuid
+  is_delete       Boolean  @db.Boolean
+  created_at      DateTime @updatedAt @default(now())
+  updated_at      DateTime @updatedAt @default(now())
+  comments_thread Thread   @relation(fields: [thread], references: [id], onDelete: Cascade)
+  user            User     @relation(fields: [owner], references: [id], onDelete: Cascade)
+  replies         Reply[]
+
+  @@map("comments")
+}
+
+model Reply {
+  id              String   @id @default(uuid(4)) @db.Uuid
+  content         String   @db.Text
+  comment         String   @db.Uuid
+  owner           String   @db.Uuid
+  is_delete       Boolean  @db.Boolean
+  created_at      DateTime @updatedAt @default(now())
+  updated_at      DateTime @updatedAt @default(now())
+  replies_comment Comment  @relation(fields: [comment], references: [id], onDelete: Cascade)
+  user            User     @relation(fields: [owner], references: [id], onDelete: Cascade)
+
+  @@map("replies")
+}

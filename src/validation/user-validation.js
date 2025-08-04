@@ -13,4 +13,9 @@ const registerUserValidation = Joi.object({
   fullname: Joi.string().required(),
 });
 
-export { registerUserValidation };
+const loginUserValidation = Joi.object({
+  username: Joi.string().required(),
+  password: Joi.string().required(),
+});
+
+export { registerUserValidation, loginUserValidation };

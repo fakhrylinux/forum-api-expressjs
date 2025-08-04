@@ -8,5 +8,9 @@ authenticationRouter.put(
   "/authentications",
   authenticationController.refreshToken,
 );
+authenticationRouter.delete(
+  "/authentications",
+  authenticationController.logout,
+);
 
 export { authenticationRouter };

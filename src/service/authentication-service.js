@@ -2,7 +2,6 @@ import { validate } from "../validation/validation.js";
 import { prismaClient } from "../application/database.js";
 import { ResponseError } from "../error/response-error.js";
 import * as bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
 import {
   loginUserValidation,
   tokenValidation,
@@ -36,23 +35,6 @@ const login = async (request) => {
     throw new ResponseError(401, "Username or password incorrect");
   }
 
-  // const accessToken = jwt.sign(
-  //   { id: user.id, username: user.username },
-  //   "secret-key",
-  //   {
-  //     expiresIn: "30m",
-  //     algorithm: "HS256",
-  //   },
-  // );
-  //
-  // const refreshToken = jwt.sign(
-  //   { id: user.id, username: user.username },
-  //   "secret-key",
-  //   {
-  //     expiresIn: "30m",
-  //     algorithm: "HS256",
-  //   },
-  // );
   const accessToken = TokenManager.generateAccessToken({
     id: user.id,
     username: user.username,
@@ -102,4 +84,23 @@ const refreshToken = async (request) => {
   });
 };
 
-export default { login, refreshToken };
+const logout = async (request) => {
+  const refreshToken = validate(tokenValidation, request);
+
+  const refreshTokenInDb = await prismaClient.authentication.findUnique({
+    where: {
+      token: refreshToken.refreshToken,
+    },
+  });
+  if (!refreshTokenInDb) {
+    throw new ResponseError(400, "refresh token tidak ditemukan di database");
+  }
+
+  return prismaClient.authentication.delete({
+    where: {
+      token: refreshToken.refreshToken,
+    },
+  });
+};
+
+export default { login, refreshToken, logout };

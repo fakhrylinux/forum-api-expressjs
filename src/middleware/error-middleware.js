@@ -1,5 +1,4 @@
 import { ResponseError } from "../error/response-error.js";
-import express from "express";
 
 const errorMiddleware = async (err, req, res, next) => {
   if (!err) {
@@ -24,6 +23,16 @@ const errorMiddleware = async (err, req, res, next) => {
       .json({
         status: "fail",
         message: err.message,
+      })
+      .end();
+  }
+
+  if (err.name === "UnauthorizedError") {
+    res
+      .status(400)
+      .json({
+        status: "fail",
+        message: "refresh token tidak valid",
       })
       .end();
   }

@@ -3,6 +3,5 @@ import userController from "../controller/user-controller.js";
 
 const publicRouter = express.Router();
 publicRouter.post("/users", userController.register);
-publicRouter.post("/authentications", userController.login);
 
 export { publicRouter };

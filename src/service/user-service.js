@@ -1,13 +1,8 @@
 import { validate } from "../validation/validation.js";
-import {
-  loginUserValidation,
-  registerUserValidation,
-} from "../validation/user-validation.js";
+import { registerUserValidation } from "../validation/user-validation.js";
 import { prismaClient } from "../application/database.js";
 import { ResponseError } from "../error/response-error.js";
 import * as bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
-import { request } from "express";
 
 const register = async (request) => {
   const user = validate(registerUserValidation, request);

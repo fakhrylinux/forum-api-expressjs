@@ -31,8 +31,8 @@ model Thread {
   title      String    @db.VarChar(50)
   body       String    @db.Text
   owner      String    @db.Uuid
-  created_at DateTime  @updatedAt @default(now())
-  updated_at DateTime  @updatedAt @default(now())
+  created_at DateTime  @default(now()) @updatedAt
+  updated_at DateTime  @default(now()) @updatedAt
   user       User      @relation(fields: [owner], references: [id], onDelete: Cascade)
   comments   Comment[]
 
@@ -44,9 +44,9 @@ model Comment {
   content         String   @db.Text
   thread          String   @db.Uuid
   owner           String   @db.Uuid
-  is_delete       Boolean  @db.Boolean
-  created_at      DateTime @updatedAt @default(now())
-  updated_at      DateTime @updatedAt @default(now())
+  is_delete       Boolean  @default(false) @db.Boolean
+  created_at      DateTime @default(now()) @updatedAt
+  updated_at      DateTime @default(now()) @updatedAt
   comments_thread Thread   @relation(fields: [thread], references: [id], onDelete: Cascade)
   user            User     @relation(fields: [owner], references: [id], onDelete: Cascade)
   replies         Reply[]
@@ -59,9 +59,9 @@ model Reply {
   content         String   @db.Text
   comment         String   @db.Uuid
   owner           String   @db.Uuid
-  is_delete       Boolean  @db.Boolean
-  created_at      DateTime @updatedAt @default(now())
-  updated_at      DateTime @updatedAt @default(now())
+  is_delete       Boolean  @default(false) @db.Boolean
+  created_at      DateTime @default(now()) @updatedAt
+  updated_at      DateTime @default(now()) @updatedAt
   replies_comment Comment  @relation(fields: [comment], references: [id], onDelete: Cascade)
   user            User     @relation(fields: [owner], references: [id], onDelete: Cascade)
 

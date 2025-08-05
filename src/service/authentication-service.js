@@ -7,7 +7,6 @@ import {
   tokenValidation,
 } from "../validation/auth-validation.js";
 import { TokenManager } from "../tokenize/TokenManager.js";
-import { logger } from "../application/logging.js";
 
 const login = async (request) => {
   const loginRequest = validate(loginUserValidation, request);
@@ -73,7 +72,7 @@ const refreshToken = async (request) => {
   });
 
   if (!tokenInDb) {
-    throw new ResponseError(400, "database: refresh token tidak valid");
+    throw new ResponseError(400, "refresh token tidak valid");
   }
 
   const decoded = TokenManager.verifyRefreshToken(tokenInDb.token);

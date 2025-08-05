@@ -19,9 +19,6 @@ const errorMiddleware = async (err, req, res, next) => {
       .status(500)
       .json({
         status: "fail",
-      })
-      .json({
-        status: "fail",
         message: err.message,
       })
       .end();

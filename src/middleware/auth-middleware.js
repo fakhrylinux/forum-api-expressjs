@@ -1,7 +1,21 @@
 import { expressjwt as jwt } from "express-jwt";
+import { config } from "../utils/config.js";
+import { ResponseError } from "../error/response-error.js";
 
-const authMiddleware = async (req, res, next) => {
-  jwt({ secret: "secret-key", algorithms: ["HS256"] });
-};
+const authMiddleware = [
+  jwt({
+    secret: config.jwt.accessTokenKey,
+    algorithms: [config.jwt.algorithm],
+  }),
+
+  (err, req, res, next) => {
+    if (err.name === "UnauthorizedError") {
+      return res.status(401).json({
+        message: "Missing authentication",
+      });
+    }
+    next(err);
+  },
+];
 
 export { authMiddleware };

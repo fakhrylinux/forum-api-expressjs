@@ -6,5 +6,6 @@ const createThreadValidation = Joi.object({
 });
 
 const getThreadValidation = Joi.string().required();
+const getCommentValidation = Joi.string().required();
 
-export { createThreadValidation, getThreadValidation };
+export { createThreadValidation, getThreadValidation, getCommentValidation };

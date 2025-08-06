@@ -6,5 +6,9 @@ const commentRouter = express.Router();
 commentRouter.use(authMiddleware);
 
 commentRouter.post("/threads/:threadId/comments", commentController.create);
+commentRouter.delete(
+  "/threads/:threadId/comments/:commentId",
+  commentController.remove,
+);
 
 export { commentRouter };

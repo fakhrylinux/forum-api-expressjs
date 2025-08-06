@@ -52,13 +52,12 @@ const get = async (threadId) => {
   if (!thread) {
     throw new ResponseError(404, "thread not found");
   }
-  console.log(thread);
 
   const comments = thread.comments.map((comment) => ({
     id: comment.id,
     username: comment.user.username,
     date: comment.updated_at,
-    content: comment.content,
+    content: comment.is_delete ? "**komentar telah dihapus**" : comment.content,
   }));
 
   return {

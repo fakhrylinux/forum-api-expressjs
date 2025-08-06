@@ -15,7 +15,6 @@ model User {
   fullname String    @db.Text
   threads  Thread[]
   comments Comment[]
-  replies  Reply[]
 
   @@map("users")
 }
@@ -49,21 +48,6 @@ model Comment {
   updated_at      DateTime @default(now()) @updatedAt
   comments_thread Thread   @relation(fields: [thread], references: [id], onDelete: Cascade)
   user            User     @relation(fields: [owner], references: [id], onDelete: Cascade)
-  replies         Reply[]
 
   @@map("comments")
-}
-
-model Reply {
-  id              String   @id @default(uuid(4)) @db.Uuid
-  content         String   @db.Text
-  comment         String   @db.Uuid
-  owner           String   @db.Uuid
-  is_delete       Boolean  @default(false) @db.Boolean
-  created_at      DateTime @default(now()) @updatedAt
-  updated_at      DateTime @default(now()) @updatedAt
-  replies_comment Comment  @relation(fields: [comment], references: [id], onDelete: Cascade)
-  user            User     @relation(fields: [owner], references: [id], onDelete: Cascade)
-
-  @@map("replies")
 }

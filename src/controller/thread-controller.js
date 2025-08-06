@@ -19,4 +19,18 @@ const create = async (req, res, next) => {
   }
 };
 
-export default { create };
+const get = async (req, res, next) => {
+  try {
+    const result = await threadService.get(req.params.threadId);
+    res.status(200).json({
+      status: "success",
+      data: {
+        thread: result,
+      },
+    });
+  } catch (e) {
+    next(e);
+  }
+};
+
+export default { create, get };

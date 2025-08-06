@@ -6,7 +6,8 @@ const authMiddleware = [
   jwt({
     secret: config.jwt.accessTokenKey,
     algorithms: [config.jwt.algorithm],
-  }),
+    // }).unless({ path: [{ url: "/threads", methods: ["GET"] }] }),
+  }).unless({ path: [{ url: /^\/threads\/.*/, methods: ["GET"] }] }),
 
   (err, req, res, next) => {
     if (err.name === "UnauthorizedError") {

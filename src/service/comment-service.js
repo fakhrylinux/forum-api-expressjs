@@ -13,7 +13,7 @@ const verifyThreadIsExist = async (threadId) => {
     WHERE id::text = ${threadId}
   `;
 
-  if (totalThreadInDb !== 1) {
+  if (totalThreadInDb[0].count !== 1) {
     throw new ResponseError(404, "thread is not found");
   }
 

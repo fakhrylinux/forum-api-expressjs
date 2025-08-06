@@ -6,5 +6,6 @@ const threadRouter = express.Router();
 threadRouter.use(authMiddleware);
 
 threadRouter.post("/threads", threadController.create);
+threadRouter.get("/threads/:threadId", threadController.get);
 
 export { threadRouter };

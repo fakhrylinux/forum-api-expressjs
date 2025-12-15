@@ -14,7 +14,15 @@ node --eval "console.log(require('crypto').randomBytes(64).toString('hex'));"
 ```bash
 npm install
 ```
-### 4. Run the server
+### 4. Generate prisma code
+```bash
+npm run generate
+```
+### 5. Migrate database
+```bash
+npm run migrate dev
+```
+### 6. Run the server
 ```bash
 npm run start:dev
 ```
